@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicRoom — Nghe nhạc YouTube cùng nhau</title>
+  <meta name="description" content="Tạo phòng nghe nhạc YouTube trực tuyến cùng bạn bè. Vote skip, hàng đợi, chat thời gian thực.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+</head>
+<body>
+
+  <!-- ====== LANDING PAGE ====== -->
+  <section id="landing-page" class="page active">
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="landing-container">
+      <div class="logo-section">
+        <div class="logo-icon-wrapper">
+          <div class="logo-icon">🎵</div>
+          <div class="logo-ring"></div>
+        </div>
+        <h1 class="logo-text">Music<span>Room</span></h1>
+        <p class="logo-tagline">Nghe nhạc YouTube cùng bạn bè — thời gian thực</p>
+      </div>
+
+      <div class="landing-card glass-card">
+        <div class="form-group">
+          <label for="username-input">
+            <span class="label-icon">👤</span> Tên hiển thị
+          </label>
+          <input type="text" id="username-input" placeholder="Nhập tên của bạn..." maxlength="20" autocomplete="off">
+        </div>
+
+        <button id="create-room-btn" class="btn btn-primary btn-lg">
+          <span class="btn-icon">✨</span>
+          <span>Tạo Phòng Mới</span>
+        </button>
+
+        <div class="divider">
+          <span>hoặc tham gia phòng</span>
+        </div>
+
+        <div class="join-row">
+          <input type="text" id="room-code-input" placeholder="Mã phòng (VD: ABC123)" maxlength="6" autocomplete="off" style="text-transform:uppercase;">
+          <button id="join-room-btn" class="btn btn-secondary">
+            <span class="btn-icon">🚪</span>
+            <span>Tham Gia</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="landing-features">
+        <div class="feature">
+          <span class="feature-icon">🎶</span>
+          <span>Phát nhạc YouTube</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">👥</span>
+          <span>Phòng chung</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⏭️</span>
+          <span>Vote skip</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">💬</span>
+          <span>Chat thời gian thực</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ROOM PAGE ====== -->
+  <section id="room-page" class="page">
+    <header class="room-header">
+      <div class="header-left">
+        <div class="header-logo" onclick="window.location.reload()">
+          <span>🎵</span> Music<b>Room</b>
+        </div>
+        <div class="room-code-badge" id="room-code-badge" title="Click để copy mã phòng">
+          <span class="badge-label">PHÒNG</span>
+          <span class="badge-code" id="room-code-display">------</span>
+          <span class="badge-copy">📋</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-stats">
+          <div class="stat-pill" title="Thành viên">
+            <span>👥</span>
+            <span id="user-count">0</span>
+          </div>
+          <div class="stat-pill" title="Bài hát">
+            <span>🎵</span>
+            <span id="queue-count">0</span>
+          </div>
+        </div>
+        <button id="leave-room-btn" class="btn btn-danger btn-sm">
+          <span>🚪</span> Rời phòng
+        </button>
+      </div>
+    </header>
+
+    <main class="room-main">
+      <!-- LEFT: Player Area -->
+      <div class="player-area">
+        <div class="player-wrapper glass-card">
+          <div class="player-inner">
+            <div id="youtube-player"></div>
+            <div id="player-placeholder" class="player-placeholder">
+              <div class="placeholder-content">
+                <div class="placeholder-icon-wrap">
+                  <span class="placeholder-icon">🎵</span>
+                </div>
+                <h3>Chưa có bài hát nào</h3>
+                <p>Thêm bài hát bằng link YouTube hoặc tên bài hát bên dưới</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Now Playing Bar -->
+        <div class="now-playing glass-card" id="now-playing">
+          <div class="np-left">
+            <div class="playing-indicator" id="playing-indicator">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="np-info">
+              <div class="np-title" id="current-song-title">Chưa phát bài nào</div>
+              <div class="np-meta" id="current-song-added">Thêm bài hát để bắt đầu</div>
+            </div>
+          </div>
+          <div class="np-right">
+            <button id="vote-skip-btn" class="btn btn-skip" disabled>
+              <span class="skip-icon">⏭️</span>
+              <span>Skip</span>
+              <span class="skip-count" id="skip-count">0/1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Song -->
+        <div class="add-song glass-card">
+          <form id="add-song-form" autocomplete="off">
+            <div class="add-song-input-wrap">
+              <span class="input-icon">🔍</span>
+              <input type="text" id="song-input" placeholder="Dán link YouTube hoặc nhập tên bài hát..." autocomplete="off">
+              <button type="submit" class="btn btn-primary btn-add">
+                <span>➕</span> Thêm
+              </button>
+            </div>
+          </form>
+          <div id="search-results" class="search-results"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Sidebar -->
+      <aside class="sidebar glass-card">
+        <div class="sidebar-tabs">
+          <button class="tab-btn active" data-tab="queue" id="tab-btn-queue">
+            <span>📋</span> Hàng đợi
+          </button>
+          <button class="tab-btn" data-tab="users" id="tab-btn-users">
+            <span>👥</span> Thành viên
+          </button>
+          <button class="tab-btn" data-tab="chat" id="tab-btn-chat">
+            <span>💬</span> Chat
+          </button>
+        </div>
+
+        <!-- Queue Tab -->
+        <div class="tab-panel active" id="panel-queue">
+          <div class="queue-list" id="queue-list">
+            <div class="empty-state" id="queue-empty">
+              <span class="empty-icon">📋</span>
+              <p>Hàng đợi trống</p>
+              <small>Thêm bài hát để bắt đầu nghe nhạc!</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div class="tab-panel" id="panel-users">
+          <div class="user-list" id="user-list"></div>
+        </div>
+
+        <!-- Chat Tab -->
+        <div class="tab-panel" id="panel-chat">
+          <div class="chat-messages" id="chat-messages"></div>
+          <form id="chat-form" class="chat-form" autocomplete="off">
+            <input type="text" id="chat-input" placeholder="Nhập tin nhắn..." maxlength="200">
+            <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
