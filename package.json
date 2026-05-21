@@ -1,15 +1,9 @@
 {
   "name": "youtube-music-room",
-  "version": "1.0.0",
-  "description": "YouTube Music Room - Nghe nhạc cùng bạn bè",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
-  },
+  "version": "2.0.0",
+  "description": "YouTube Music Room - Nghe nhạc cùng bạn bè (Serverless + Google Sheets)",
+  "private": true,
   "dependencies": {
-    "express": "^4.21.0",
-    "socket.io": "^4.7.5",
     "youtube-sr": "^4.3.11"
   }
 }
