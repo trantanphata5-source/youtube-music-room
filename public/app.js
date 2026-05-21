@@ -3,7 +3,7 @@
    ============================================ */
 
 // DÁN ĐƯỜNG DẪN WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
-const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwPz26F82Z3dCq5_835L7VvK5D_T804a80RFL52Q/exec";
+const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxrS3-LgaNrLo9mwgMWLKGNdzXHuLGF3NEOzOTf3GLb8gAETo6Vkhyq4NQxyEkSGU0/exec";
 
 // ========== State ==========
 let currentRoom = null;
