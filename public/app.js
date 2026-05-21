@@ -69,14 +69,29 @@ async function callGAS(action, params = {}) {
   const url = new URL(GAS_API_URL);
   url.searchParams.append("action", action);
   for (const key in params) {
-    url.searchParams.append(key, params[key]);
+    if (params[key] !== undefined && params[key] !== null) {
+      url.searchParams.append(key, params[key]);
+    }
   }
   
   const res = await fetch(url.toString(), {
-    method: "GET", // Sử dụng GET để tránh kích hoạt CORS preflight OPTIONS request
-    mode: "cors"
+    method: "GET",
+    redirect: "follow"
   });
-  return await res.json();
+  
+  if (!res.ok) {
+    const text = await res.text();
+    console.error("GAS Error:", res.status, text);
+    throw new Error("GAS returned " + res.status);
+  }
+  
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    console.error("GAS invalid JSON:", text.substring(0, 200));
+    throw new Error("Invalid JSON from GAS");
+  }
 }
 
 // ========== YouTube IFrame API ==========
